@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bande Défilante Fonctionnelle</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0; /* Couleur de fond pour le corps */
+            overflow: hidden; /* Cache le débordement des éléments animés */
+        }
+
+        .container {
+            width: 90%; /* ou une largeur fixe */
+            max-width: 1200px; /* Largeur maximale */
+            background-color: white;
+            display: flex; /* Utilise flexbox pour aligner la zone de contenu et la barre latérale */
+            border-radius: 8px; /* Optionnel: bords arrondis */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optionnel: ombre */
+            overflow: hidden; /* Important pour cacher le défilement et la barre latérale */
+            height: 50px; /* Hauteur réduite pour la bande */
+        }
+
+        .content-area {
+            flex-grow: 1; /* Prend tout l'espace disponible */
+            padding: 10px; /* Espacement intérieur réduit */
+            overflow: hidden; /* Cache le contenu qui déborde avant l'animation */
+            display: flex; /* Permet de centrer verticalement le scrolling-wrapper */
+            align-items: center; /* Centre le texte défilant verticalement */
+        }
+
+        .scrolling-wrapper {
+            white-space: nowrap; /* Empêche les retours à la ligne */
+            display: inline-block; /* Permet le défilement horizontal */
+            animation: scrollText 30s linear infinite; /* Animation de défilement continu */
+        }
+
+        .scrolling-wrapper p {
+            display: inline-block; /* Met les paragraphes sur la même ligne */
+            margin: 0;
+            padding-right: 50px; /* Espace entre les textes défilants */
+            font-size: 0.9em; /* Taille de police légèrement plus petite */
+            color: #333;
+        }
+
+        /* Animation de défilement */
+        @keyframes scrollText {
+            0% {
+                transform: translateX(100%); /* Commence hors de l'écran à droite */
+            }
+            100% {
+                transform: translateX(-100%); /* Se termine hors de l'écran à gauche */
+            }
+        }
+
+       .sidebar {
+            width: 450px; /* Largeur augmentée à environ 12cm (environ 450px) */
+            background-color: #222; /* Couleur sombre de la barre latérale */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white; /* Couleur de la flèche */
+            cursor: pointer; /* Indique qu'elle est cliquable */
+        }
+
+        .sidebar .arrow {
+            font-size: 1.5em; /* Taille de la flèche ajustée pour être petite mais visible */
+            display: inline-block; /* Nécessaire pour appliquer la transformation */
+            animation: arrowMove 1s ease-in-out infinite alternate; /* Ajoute l'animation de mouvement */
+        }
+
+        @keyframes arrowMove {
+            0% {
+                transform: translateY(0); /* Position initiale */
+            }
+            100% {
+                transform: translateY(5px); /* Déplace la flèche vers le bas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content-area">
+            <div class="scrolling-wrapper" id="scrollingText">
+                <p>• Réalisez vos transferts d’argent vers la Belgique, la France et l’Allemagne : il vous suffit juste d’un numéro de mobile.</p>
+                <p>• Rapide et en toute sérénité.</p>
+                <p>• Réalisez vos transferts d’argent vers la Belgique, la France et l’Allemagne : il vous suffit juste d’un numéro de mobile.</p>
+                <p>• Rapide et en toute sérénité.</p>
+                <p>• Réalisez vos transferts d’argent vers la Belgique, la France et l’Allemagne : il vous suffit juste d’un numéro de mobile.</p>
+                <p>• Rapide et en toute sérénité.</p>
+                <p>• Réalisez vos transferts d’argent vers la Belgique, la France et l’Allemagne : il vous suffit juste d’un numéro de mobile.</p>
+                <p>• Rapide et en toute sérénité.</p>
+                <p>• Réalisez vos transferts d’argent vers la Belgique, la France et l’Allemagne : il vous suffit juste d’un numéro de mobile.</p>
+                <p>• Rapide et en toute sérénité.</p>
+            </div>
+        </div>
+        <div class="sidebar">
+            <span class="arrow">&#8595;</span>
+        </div>
+    </div>
+
+    <script>
+        // Si vous souhaitez un jour revenir à l'animation d'arrêt et de clignotement,
+        // nous devrons revoir la logique JavaScript de manière plus simple ou plus robuste.
+        // Pour l'instant, le défilement est purement CSS et continu.
+    </script>
+</body>
+</html>
